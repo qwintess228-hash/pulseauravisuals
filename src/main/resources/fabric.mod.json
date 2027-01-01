@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "pulseaura",
+  "version": "${version}",
+  "name": "PulseAura",
+  "description": "Client-side visual, HUD and utility customization.",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.pulseaura.client.PulseAuraClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
