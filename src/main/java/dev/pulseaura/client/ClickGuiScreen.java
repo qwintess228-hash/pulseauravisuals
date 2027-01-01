@@ -1,5 +1,6 @@
 package dev.pulseaura.client;
-
+import net.minecraft.client.gui.Click;
+import net.minecraft.client.input.KeyInput;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.text.Text;
@@ -64,8 +65,8 @@ public final class ClickGuiScreen extends Screen {
             Feature feature = features.get(i);
             int ry = startY + i * rowH;
             context.fill(panelX + 16, ry, panelX + panelW - 16, ry + 21, CARD);
-            context.drawTextWithShadow(textRenderer, Text.literal(feature.name()), panelX + 25, ry + 7,
-                    feature.enabled() ? 0xFFF6EAF0 : 0xFFB6B2BB);
+        context.drawTextWithShadow(textRenderer, Text.literal(feature.name), panelX + 25, ry + 7,
+            feature.enabled() ? 0xFFF6EAF0 : 0xFFB6B2BB);
 
             String right = feature.enabled() ? feature.modeName() : "OFF";
             int rightWidth = textRenderer.getWidth(right);
@@ -83,7 +84,11 @@ public final class ClickGuiScreen extends Screen {
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+    public boolean mouseClicked(Click click, boolean doubled) {
+        double mouseX = click.x();
+        double mouseY = click.y();
+        int button = click.button();
+
         int tabY = panelY + 48;
         if (mouseY >= tabY && mouseY < tabY + 22) {
             int index = (int) ((mouseX - (panelX + 16)) / 112);
@@ -102,20 +107,22 @@ public final class ClickGuiScreen extends Screen {
             Feature feature = features.get(row);
             if (button == 0) feature.toggle();
             else if (button == 1) feature.nextMode();
-            else return super.mouseClicked(mouseX, mouseY, button);
+            else return super.mouseClicked(click, doubled);
             return true;
         }
-        return super.mouseClicked(mouseX, mouseY, button);
+           return super.mouseClicked(click, doubled);
     }
 
     @Override
-    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
-        if (keyCode == 256) {
-            close();
+    public boolean keyPressed(KeyInput input) {
+        int keyCode = input.key();
+        if (keyCode == org.lwjgl.glfw.GLFW.GLFW_KEY_ESCAPE) {
+            this.close();
             return true;
         }
-        return super.keyPressed(keyCode, scanCode, modifiers);
+        return super.keyPressed(input);
     }
+
 
     private static void drawLogo(DrawContext context, int x, int y) {
         context.fill(x, y + 7, x + 3, y + 11, CHERRY);
